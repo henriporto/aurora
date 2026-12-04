@@ -19,7 +19,7 @@ services:
       - dados:/dados
     expose:
       - "8000"
-    # O processo usa até ~3,6 GB; o limite evita que um vazamento derrube a VM.
+    # O processo chegou a 4,1 GiB no pico; o limite evita que um vazamento derrube a VM.
     mem_limit: 6g
     logging:
       driver: json-file

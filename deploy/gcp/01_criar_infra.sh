@@ -29,6 +29,13 @@ if ! gcloud storage buckets describe "$BUCKET_BACKUP" >/dev/null 2>&1; then
   gcloud storage buckets create "$BUCKET_BACKUP" --location "$REGIAO" \
     --uniform-bucket-level-access --public-access-prevention
 fi
+# Backups com mais de 30 dias são apagados pelo próprio Cloud Storage: os
+# argumentos das chamadas e os usuários excluídos não ficam guardados para
+# sempre (mesmo prazo de LEIS_RETENCAO_ARGUMENTOS_DIAS).
+CICLO=$(mktemp)
+echo '{"rule": [{"action": {"type": "Delete"}, "condition": {"age": 30}}]}' > "$CICLO"
+gcloud storage buckets update "$BUCKET_BACKUP" --lifecycle-file "$CICLO" >/dev/null
+rm -f "$CICLO"
 # Cria e lê, mas não apaga: a VM não consegue destruir os backups.
 for papel in roles/storage.objectCreator roles/storage.objectViewer; do
   gcloud storage buckets add-iam-policy-binding "$BUCKET_BACKUP" \
@@ -40,6 +47,13 @@ if ! gcloud compute addresses describe "$NOME_IP" --region "$REGIAO" >/dev/null 
   gcloud compute addresses create "$NOME_IP" --region "$REGIAO"
 fi
 IP=$(gcloud compute addresses describe "$NOME_IP" --region "$REGIAO" --format='value(address)')
+
+echo "==> Firewall: remove SSH e RDP abertos ao mundo da rede default (SSH só pelo IAP)"
+for regra in default-allow-ssh default-allow-rdp; do
+  if gcloud compute firewall-rules describe "$regra" >/dev/null 2>&1; then
+    gcloud compute firewall-rules delete "$regra" --quiet >/dev/null
+  fi
+done
 
 echo "==> Firewall: HTTP e HTTPS para a tag $TAG_REDE"
 if ! gcloud compute firewall-rules describe leis-mcp-web >/dev/null 2>&1; then
