@@ -103,12 +103,16 @@ class Config:
     #: Espera máxima por vaga de ferramenta pesada; depois disso, "servidor ocupado".
     espera_maxima_seg: float
     aquecer_na_partida: bool
+    #: Dias até apagar argumentos e erros das chamadas (0 = nunca).
+    retencao_argumentos_dias: int
 
     # ---- Inteiro teor sob demanda -------------------------------------------
     #: Baixa da Câmara/Senado o texto de proposições sem inteiro teor indexado (só em memória).
     sob_demanda: bool
     sob_demanda_max_proposicoes: int
     sob_demanda_timeout_seg: float
+    #: Prazo total para obter um documento (todos os downloads somados).
+    sob_demanda_prazo_seg: float
     sob_demanda_max_mb: int
 
     # ---- Tamanho das respostas ----------------------------------------------
@@ -182,11 +186,13 @@ def obter_config() -> Config:
         buscas_simultaneas=max(1, _inteiro("LEIS_BUSCAS_SIMULTANEAS", 2)),
         espera_maxima_seg=max(1.0, _real("LEIS_ESPERA_MAXIMA_SEG", 45.0)),
         aquecer_na_partida=_booleano("LEIS_AQUECER", True),
+        retencao_argumentos_dias=max(0, _inteiro("LEIS_RETENCAO_ARGUMENTOS_DIAS", 30)),
         sob_demanda=_booleano("LEIS_SOB_DEMANDA", True),
         sob_demanda_max_proposicoes=max(
             0, _inteiro("LEIS_SOB_DEMANDA_MAX_PROPOSICOES", 5)
         ),
         sob_demanda_timeout_seg=_real("LEIS_SOB_DEMANDA_TIMEOUT_SEG", 20.0),
+        sob_demanda_prazo_seg=max(5.0, _real("LEIS_SOB_DEMANDA_PRAZO_SEG", 60.0)),
         sob_demanda_max_mb=max(1, _inteiro("LEIS_SOB_DEMANDA_MAX_MB", 30)),
         max_chars_pagina=max(10_000, _inteiro("LEIS_MAX_CHARS_PAGINA", 100_000)),
         cache_ttl_seg=_inteiro("LEIS_CACHE_TTL_SEG", 900),

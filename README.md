@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud">
 </p>
 
-**As eleições estão chegando, e perguntar a uma IA sobre política é um tiro no escuro.** Ela não sabe como cada parlamentar votou, não leu os projetos de lei e, sem esse contexto, inventa respostas ou entrega só metade da história.
+**Perguntar a uma IA sobre política é um tiro no escuro.** Ela não sabe como cada parlamentar votou, não leu os projetos de lei e, sem esse contexto, inventa respostas ou entrega só metade da história.
 
 Este projeto dá à IA acesso aos dados oficiais da Câmara e do Senado: cada voto nominal, cada proposição com o texto na íntegra, quem apresentou, quem relatou e o que o presidente vetou.
 
@@ -64,10 +64,10 @@ Para que sua IA preferida tenha acesso as ferramentas, conecte dessa forma:
 
 | Camada | Tecnologia |
 | :--- | :--- |
-| Protocolo | MCP, Streamable HTTP sem estado (spec 2026-07-28) · FastMCP 4 |
+| Protocolo | MCP, Streamable HTTP sem estado · FastMCP 4 |
 | Autenticação | OAuth com login Google (`GoogleProvider` do FastMCP) |
 | Dados | SQLite somente leitura (`leis.db`, 12,1 GB): relacional + FTS5 + vetores |
-| Busca | híbrida densa + BM25 fundida por RRF (k=60) · Qwen3-Embedding-0.6B em CPU · NumPy |
+| Busca | híbrida densa + BM25 (FTS5) fundida por RRF (k=60) · Qwen3-Embedding-0.6B (1.024 dimensões) em CPU · busca exaustiva em NumPy |
 | Usuários e uso | SQLite (`usuarios.db`): papéis, cotas diárias, registro de cada chamada |
 | Execução | Python 3.12 · `uv` · Docker Compose com Caddy (HTTPS automático) |
 | Nuvem | GCP Compute Engine `e2-standard-2` (2 vCPU, 8 GB), scripts `gcloud` |
@@ -76,7 +76,6 @@ Para que sua IA preferida tenha acesso as ferramentas, conecte dessa forma:
 
 `guia_de_pesquisa` (regras e fluxos, chamada primeiro) · `buscar_id_parlamentar` · `consultar_historico` · `buscar_proposicao` · `obter_detalhes_proposicoes` · `busca_semantica_proposicoes` · `busca_inteiro_teor` · `consultar_votos` · `votos_por_tema` · `placar_por_votacao` · `posicao_consolidada` · `mapear_autores_por_tema` · `proposicoes_por_autor_institucional` · `consultar_vetos_presidenciais` · `executar_consulta_sql` (só admin).
 
-Detalhes de cada ferramenta, dos recursos e dos prompts em [`docs/ferramentas.md`](docs/ferramentas.md). As fontes de dados e os serviços externos usados estão em [`docs/apis_externas.md`](docs/apis_externas.md).
 
 ## Perguntas
 
@@ -109,11 +108,12 @@ A base possui dados de `2018-02-07` a `2026-09-03` e está publicada no Hugging 
 
 | Proposições | 429.825 |
 | :--- | ---: |
-| Votos nominais individuais | 1.303.357 (3.773 votações) |
+| Votos nominais individuais com posição registrada | 1.303.357, de 1.314.288 registros, em 3.773 votações |
 | Votações simbólicas (decisão sem voto individual) | 8.979 |
 | Proposições com situação de tramitação | 429.816 |
 | Trechos de inteiro teor indexados | 741.519 |
 | Parlamentares | 1.630 |
+| Discursos (no banco, ainda sem ferramenta que os consulte) | 162.804 |
 
 ## Licença
 

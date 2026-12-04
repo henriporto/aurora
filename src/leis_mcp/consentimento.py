@@ -105,7 +105,9 @@ def pagina_de_consentimento(
             </div>
             {origem}
             <p class="proximo-passo">No próximo passo você entra com sua conta Google.
-            Nenhuma senha é compartilhada com o {cliente}.</p>
+            Nenhuma senha é compartilhada com o {cliente}.
+            <a href="https://auroravoto.com.br/privacidade.html" target="_blank"
+            rel="noopener noreferrer">Política de privacidade</a>.</p>
             <form id="consentForm" method="POST" action="">
                 <input type="hidden" name="txn_id" value="{e(txn_id)}" />
                 <input type="hidden" name="csrf_token" value="{e(csrf_token)}" />

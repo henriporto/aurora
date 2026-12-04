@@ -75,6 +75,9 @@ def main() -> None:
     repositorio = Repositorio(cfg.usuarios_db_path, cfg.fuso_cota)
     repositorio.inicializar()
     repositorio.sincronizar_admins(cfg.admins)
+    apagadas = repositorio.apagar_argumentos_antigos(cfg.retencao_argumentos_dias)
+    if apagadas:
+        logger.info("Argumentos apagados de %d chamadas antigas (retenção de %d dias)", apagadas, cfg.retencao_argumentos_dias)
 
     logger.info(
         "Banco: %s | usuários: %s | autenticação: %s | papel padrão: %s | cota padrão: %d",

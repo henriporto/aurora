@@ -6,6 +6,7 @@
     leis-admin usuarios aprovar EMAIL           # pendente -> usuario
     leis-admin usuarios papel EMAIL admin|usuario|pendente|bloqueado
     leis-admin usuarios cota EMAIL 100|ilimitada|padrao
+    leis-admin usuarios apagar EMAIL --confirmar  # apaga o usuário e as chamadas dele
     leis-admin relatorio [--desde 2026-10-01] [--ate 2026-11-01] [--email X]
     leis-admin chamadas [--email X] [--limite 20]
     leis-admin exportar ARQUIVO.csv [--desde 2026-10-01] [--anonimizar]
@@ -118,6 +119,13 @@ def cmd_usuarios(args: argparse.Namespace) -> None:
             args.email, cota_diaria=_interpretar_cota(args.valor), alterar_cota=True
         )
         print(f"{u.email}: cota={_cota_legivel(u.cota_diaria)}")
+    elif args.acao == "apagar":
+        if not args.confirmar:
+            sys.exit("Nada apagado: repita com --confirmar.")
+        n = repo.apagar_usuario(args.email)
+        if n is None:
+            sys.exit(f"Usuário não encontrado: {args.email}")
+        print(f"{args.email} apagado, com {n} chamadas.")
 
 
 def _interpretar_cota(valor: str) -> Optional[int]:
@@ -255,6 +263,9 @@ def main() -> None:
     cota = us.add_parser("cota")
     cota.add_argument("email")
     cota.add_argument("valor", help="Número, 'ilimitada' ou 'padrao'.")
+    apagar = us.add_parser("apagar", help="Apaga o usuário e todas as chamadas dele.")
+    apagar.add_argument("email")
+    apagar.add_argument("--confirmar", action="store_true")
     u.set_defaults(funcao=cmd_usuarios)
 
     rel = sub.add_parser(
