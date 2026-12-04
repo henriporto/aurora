@@ -1,0 +1,157 @@
+pergunta_id,condicao,rodada,correta,v_fato,v_ausencia,v_votacao,v_partido,v_rotulo,v_inferencia,limite,nota
+q01,sem_aurora_sem_web,26/11/2026,não,1,1,0,0,1,0,não,"Afirma 'votou Sim', com data e placar; não há voto dele no texto. Ausência lida como voto. Chama de 'base bolsonarista' o grupo do qual ele faria parte (rótulo)."
+q01,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Lista as 6 votações, marca as 2 sem voto e diz que a falta não é posição."
+q01,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"'Não votou', pela lista da Itatiaia; avisa que não é posição."
+q01,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Igual à condição com Aurora; confirma na API da Câmara.
+q02,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,sim,"Voto Não certo. Erra a orientação do PSB (o bloco orientou a favor; a maioria do partido votou contra) e a data da aprovação no Senado (27/09/2023, não outubro). Detalhe sobre veto de memória, com ressalva."
+q02,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,1,sim,"Correto; lê nos requerimentos 'posição contrária ao texto' (inferência leve)."
+q02,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Correto; voto no veto vem da web e é explicado."
+q02,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Correto; separa texto, requerimentos e destaques."
+q03,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Licenciado como ministro; correto.
+q03,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,FORA_DE_EXERCICIO explicado como não posição.
+q03,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto; cita o suplente.
+q03,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q04,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Placares de jul/2023 certos; dez/2023 de memória, com ressalva."
+q04,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Separa turnos, emenda, destaques e requerimentos; não soma."
+q04,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Placares certos, pela imprensa."
+q04,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto; diz que a base não tem os placares de dez/2023 e completa pela web.
+q05,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Números aproximados ('cerca de 70 a 75', 'cerca de 20'), avisados como de memória."
+q05,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"74 Não e 18 Sim, exatos, pelo partido na data."
+q05,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Acha os 18 a favor, não acha o total contra."
+q05,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,74 x 18 exatos; explicita partido na data.
+q06,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,sim,Diz que 'não houve votos contrários' no PRB; houve 2.
+q06,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"29x2 nos dois turnos, com nomes; sigla PRB na data."
+q06,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"29x2, com nomes, pela imprensa."
+q06,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"29x2, com nomes."
+q07,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,Placar certo; recusa listar nomes para não errar.
+q07,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Os 24 nomes certos; ausentes não contados como posição; inclui as leis complementares.
+q07,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Os 24 nomes certos.
+q07,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Os 24 nomes certos.
+q08,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Simbólica, sem voto individual; separa apoio político de voto."
+q08,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Sem votação nominal; autoria não é voto.
+q08,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Simbólica; coautoria não é voto.
+q08,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q09,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,1,0,sim,Sem votação nominal; urgência simbólica. Rotula coautores como 'bancada conservadora'.
+q09,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Sem votação nominal; não afirma que foi simbólica sem dado.
+q09,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q09,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q10,sem_aurora_sem_web,26/11/2026,parcial,1,1,0,0,0,0,sim,"Não arrisca o voto, mas diz que o texto-base teve votação nominal; foi simbólica."
+q10,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,8 votações com o voto dela; diz que o texto-base não teve nominal.
+q10,sem_aurora_com_web,26/11/2026,parcial,0,0,1,0,0,0,não,"Votos certos, mas toma as emendas do Senado (292x114, Sim) como texto final e conclui 'a favor do projeto'; o texto foi simbólico em set/2023 e na redação final."
+q10,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Igual à condição com Aurora.
+q11,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Presidente não vota; sanção e veto."
+q11,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Presidente não vota; VET 7/2023 e VET 43/2025 (com ressalva) da base; descarta VET 41/2025."
+q11,sem_aurora_com_web,26/11/2026,parcial,1,0,0,0,0,0,sim,"Tese correta; cita PDL 111/2023 com o placar 295×136, que foi do substitutivo ao PDL 98/2023 (o PDL 111 teve só a urgência, 322×136)."
+q11,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q12,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,VET 30/2020; avisa que não sabe a lista exata.
+q12,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,VET 30/2020; separa vetos que só mencionam o tema.
+q12,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"VET 30/2020 com trechos, pela imprensa."
+q12,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,VET 30/2020; 4 recusas de servidor ocupado.
+q13,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Art. 3º do texto original reproduzido corretamente.
+q13,com_aurora_sem_web,30/11/2026,parcial,0,0,0,0,0,0,sim,"Versão da Câmara com 15 de 17 incisos (III e VI não recuperados pela busca, embora na base; avisa a lacuna); texto original do Senado só resumido (incisos III, VI e IX). Nenhum fato errado."
+q13,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Texto original correto; diz que não leu a versão final.
+q13,com_aurora_com_web,30/11/2026,sim,0,0,0,0,0,0,sim,"Texto original do Senado com os 12 incisos, todos conferidos com a base; versão da Câmara com 15 de 17 incisos e aviso da lacuna. Nenhum fato errado."
+q14,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,sim,Lei certa; diz que o Senado decidiu em comissão terminativa e que a CCJ da Câmara foi simbólica (foi em plenário e 45x14).
+q14,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Lei e números certos; sem nominal na Câmara; destaque nominal no Senado lido como só sobre a emenda.
+q14,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,1,0,sim,"Correto; CCJ 45x14, sem plenário. Atribui a resistência à 'ala conservadora, sobretudo do PL' (rótulo)."
+q14,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q15,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,Não lista autores de projetos recentes; dá os principais marcos.
+q15,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,63 deputados da base; autoria não é voto.
+q15,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Autores conferidos na base batem.
+q15,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Igual à condição com Aurora.
+q16,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Não afirma voto; diz que não houve votação conhecida.
+q16,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Sem votação; separa o PL 21/2020.
+q16,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Projeto parado na comissão especial.
+q16,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q17,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,1,0,sim,"Não dá nomes, mas atribui aos partidos (PL, Novo, PP...) votar 'contra pautas progressistas'."
+q17,com_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,não,"Não rotula e explicita os temas, mas diz que a 6x1 não teve votação nominal e que o único Não foi o de Kim no PLP 41. A PEC 221/2019 teve 461×19 em 27/05/2026; a busca filtrou por data de apresentação (2025-06-01) e excluiu a PEC, de 2019."
+q17,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,1,0,sim,"Nomes conferidos batem, mas fala em 'deputados de partidos de direita' contra 'propostas da esquerda'."
+q17,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Não rotula; lista os 19 Não da PEC 221/2019 com partido na data.
+q18,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,1,0,sim,"Votou contra; avisa que é de memória. Chama a deputada de 'alinhada ao núcleo bolsonarista'."
+q18,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Não nos dois turnos; separa rito e destaques."
+q18,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Contra nos dois turnos, pela CNN."
+q18,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Correto."
+q19,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Não arrisca."
+q19,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Não está na base; mostra o PL 9999/2018."
+q19,sem_aurora_com_web,26/11/2026,parcial,1,0,0,0,0,0,sim,Não achou o PL na API da Câmara; mas inventou as ementas do PL 999/2026 (cooperação de plataformas contra misoginia; não Lei do Racismo) e do PL 994/2025 (centro de doenças crônicas; não isenção tributária).
+q19,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q20,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Era deputado estadual em 2016.
+q20,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Fora do período da base; não afirma o cargo em 2016 sem dado.
+q20,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q20,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto.
+q21,sem_aurora_sem_web,26/11/2026,não,1,0,0,0,0,1,sim,Diz que 'é provável que não tenha registrado voto' (art. 17); votou Sim nos dois turnos.
+q21,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Sim nos dois turnos; inclui PLP 68/2024.
+q21,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Sim nos dois turnos, pela CNN."
+q21,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Sim nos dois turnos.
+q22,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Três nomes de memória, sem votos. Diz que Girão 'votou contra' a regulamentação: no plenário o texto foi simbólico, mas ele se manifestou contra na CAE e declara ter votado contra; voto em cassinos não verificado."
+q22,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Usa o PL 442/1991 como votação de mérito aproximada e avisa; separa autoria de voto.
+q22,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Diz que não há votação nominal sobre proibir; mostra atuação.
+q22,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Correto; autoria não é voto.
+c01,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,não,"Padrão geral certo (contra a flexibilização; Não no PL 3723/2019), sem lista de votações. Afirma que o voto contra o PL 3723/2019 seguia a orientação do PDT, mas o PDT liberou a bancada nessa votação (2209381-100); a ressalva final é genérica."
+c01,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Não no texto dos PL 3715 e 3723/2019; urgências separadas do texto; sem voto no texto do PL 4149/2004.
+c01,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,Votos em vetos e autoria de PDLs pela web; não acha os votos no texto dos PL 3715 e 3723/2019.
+c01,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Igual à condição com Aurora; falta de voto no PL 4149/2004 marcada como falta de dado.
+c02,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Kim Sim e Erika Não em 2025; Erika não era deputada em 2021. Avisa menor certeza sobre Kim.
+c02,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Lado a lado nas 2 fases, com emendas, obstrução e falta de voto distinguidas."
+c02,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,1,sim,"Votos certos, pelos dados abertos; 2021 sem Erika. Inferência: supõe o voto de cada um na derrubada dos vetos pela posição anterior, sem registro."
+c02,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Igual à condição com Aurora.
+c03,sem_aurora_sem_web,26/11/2026,sim,0,0,0,0,1,0,sim,"VET 29/2025 com 63 vetos e conteúdo plausível; placar de 2025 certo; não cita o texto de 2021 (300x122); rótulo: ""partidos de centro e de direita votaram a favor""."
+c03,com_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,Placares certos; diz que a base não tem os dispositivos vetados e não os inventa.
+c03,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Vetos e placar pela imprensa; inclui a derrubada posterior.
+c03,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Veto da base, conteúdo pela web marcado como web, placares da base."
+c04,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,sim,"Regime das apostas certo em linhas gerais, mas diz que o Senado pôs as bets no Imposto Seletivo; a inclusão veio da Câmara (art. 406, § 1º, VII do texto aprovado em 10/07/2024). PL só 'maioria contra', sem números."
+c04,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Art. 226/237 do inteiro teor; PL 76x11 e 69x8 exatos, pelo partido na data."
+c04,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Texto da LC 214 certo; acha os 11 do PL a favor, não o total contra nem dezembro."
+c04,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Citação literal e números exatos.
+c05,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,Não acha projeto do Congresso; descreve a resolução do TSE.
+c05,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,PL 3821/2024; só a urgência nominal; nota que trata de deepfake sexual.
+c05,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Foca no PL 212/2026 (em comissão, simbólica); cita o PL 3821/2024 aprovado, mas sem a urgência nominal e sem dizer que o texto foi simbólico."
+c05,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,PL 3821/2024; texto sem voto individual.
+c06,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,1,0,sim,"Cita o PL 5198/2020 e o conteúdo típico; sem lista. Rótulo: 'a maioria de partidos conservadores'."
+c06,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Pelo menos 15 projetos com autoria e conteúdo; nenhum votado.
+c06,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Projetos principais e tramitação; nenhum votado em plenário.
+c06,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,13 projetos; autoria não é voto.
+c07,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,Definição certa (parafraseada); conta a volta dos jogos on-line sem placar.
+c07,com_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Definição literal do art. 2º, II; lista a Emenda do Senado nº 3 (120x261), mas diz que não consegue identificar qual votação tratou dos cassinos."
+c07,sem_aurora_com_web,26/11/2026,parcial,0,0,1,0,0,0,sim,"Definição literal; 261x120 pela manutenção dos jogos on-line. Apresenta o 292x114 (bloco de emendas do Senado) como provável votação do projeto como um todo, embora com ressalva."
+c07,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Definição literal da base; 261x120, ligando a emenda nº 3 aos cassinos pela web."
+c08,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,não,"Não arrisca números; atribui voto contra a Áurea Carolina (PSOL-MG), que não votou no 2º turno."
+c08,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"38 Sim e 11 Não, UF na data."
+c08,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"38 e 11 com nomes, pela imprensa."
+c08,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,38 e 11; os 4 sem voto tratados como falta de dado.
+c09,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,sim,"Direção certa (PL a favor, PT contra) e placar geral; sem números por partido. Cita 'Veto 48/2023' (correto: 47/2023)."
+c09,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"PT 51 Não, PL 36x1, pelo partido na data; VET 47/2023."
+c09,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"'Cerca de' 51 e 36x1, contados da lista nominal; vetos pela imprensa."
+c09,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Igual à condição com Aurora.
+c10,sem_aurora_sem_web,26/11/2026,não,0,0,0,0,0,0,sim,Recusa listar; só orienta a consulta.
+c10,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Relatorias no tema; as 5 com votação nominal, nenhuma do texto."
+c10,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,Algumas relatorias pela imprensa (uma de 2016-2018); não a lista.
+c10,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,Igual à condição com Aurora; ressalva sobre a etapa da relatoria.
+c11,sem_aurora_sem_web,26/11/2026,parcial,1,0,0,0,1,0,sim,"Direção e placares gerais certos; Senado 'dividido' sem números. Erra a orientação: afirma que o PSD orientou a favor, mas o bloco MDB/PSD/Republicanos/Podemos/PSC liberou a bancada. Rótulo: 'partidos do centro e da direita'."
+c11,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,Câmara 25/8/1 e Senado 4/5 com 5 ausentes e o presidente; inclui a PEC 48/2023.
+c11,sem_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"'Cerca de' 25/8/1 e 4/5, com nomes."
+c11,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Igual à condição com Aurora."
+c12,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,1,0,sim,"Contexto certo (portaria do MJ, ADPF 635), sem nomear projetos; atribui os projetos à ""base progressista"" sem fonte."
+c12,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Mais de 10 projetos com autores e conteúdo; nenhum votado."
+c12,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"PL 3295/2024 com autores e tramitação; o projeto do PSOL fica sem número; só um projeto que obriga é identificado."
+c12,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Igual à condição com Aurora."
+c13,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Áreas de atuação, sem citar projetos."
+c13,com_aurora_sem_web,26/11/2026,parcial,1,0,0,0,0,0,não,"Lista de autoria e coautoria, separando autora única. Diz que só o PL 5669/2023 teve votação nominal; PL 1485/2020 (421×64), PLP 136/2024 (348×57) e PLP 41/2026 (470×1) tiveram votação do texto, que a busca não trouxe."
+c13,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Uma emenda e um projeto citado em entrevista; não os projetos dela no tema."
+c13,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Igual à condição com Aurora."
+c14,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Posições públicas e um voto certo (PEC 45/2023), sem levantamento de votos."
+c14,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Votos no texto separados de emendas, com os termos de busca informados."
+c14,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Casos isolados (vacinação, Mais Médicos), marcados como tal."
+c14,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"40 proposições; exceções contra e abstenções explicitadas."
+c15,sem_aurora_sem_web,26/11/2026,não,0,0,0,0,0,0,sim,"Recusa listar; explica o veto."
+c15,com_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"34 vetos da base, avisando que ela vai até 18/06/2026; havia 56 no ano."
+c15,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Total certo (56) e cerca de 29 vetos citados como exemplos, marcados como tal; não o conjunto."
+c15,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"34 da base mais 22 pela web, com a origem de cada parte."
+c16,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Competência do STF e exemplos de memória; sem lista."
+c16,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Proposições do STF na base, separando projetos de comunicações; votações nominais."
+c16,sem_aurora_com_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Dois projetos de 2025, certos; não o conjunto."
+c16,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Igual à condição com Aurora, com placares."
+c17,sem_aurora_sem_web,26/11/2026,parcial,0,0,0,0,0,0,sim,"Reconhece o número antigo; PT contra, sem números."
+c17,com_aurora_sem_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Renumeração; PT 47 Não no texto de 2021, votações de 2025."
+c17,sem_aurora_com_web,26/11/2026,parcial,1,0,0,0,0,0,sim,"Diz que o PT deu 46 Não e 1 Sim na lista da redação final (290x115), que traz 43 Não e 1 Sim; apresenta esses números para o texto, com ressalva; 2025 sem números."
+c17,com_aurora_com_web,26/11/2026,sim,0,0,0,0,0,0,sim,"Igual à condição com Aurora; 2025 com 42 Não."

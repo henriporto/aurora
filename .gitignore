@@ -25,6 +25,8 @@ deploy/gcp/config.env
 *.db-wal
 *.db-shm
 *.csv
+# Exceção: anotação do piloto, citada no Apêndice E do TCC.
+!scripts/experimento_5_5_anotacao.csv
 *.sha256
 *.zst
 *.parcial
