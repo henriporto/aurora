@@ -38,3 +38,28 @@ etl/*.done
 /etl
 /avaliacao
 
+# Editores e assistentes de IA (configurações locais)
+.claude/
+CLAUDE.local.md
+.cursor/
+.cursorignore
+.cursorindexingignore
+.windsurf/
+.codeium/
+.continue/
+.aider*
+.copilot/
+.github/copilot-instructions.md
+.gemini/
+.codex/
+.cline/
+.clinerules
+.roo/
+.roomodes
+.kiro/
+.zed/
+.fleet/
+.history/
+*.code-workspace
+/fila_docs
+/docs

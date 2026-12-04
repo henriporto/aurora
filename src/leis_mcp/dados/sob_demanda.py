@@ -91,17 +91,58 @@ class _RedirecionamentoRestrito(urllib.request.HTTPRedirectHandler):
 _abridor = urllib.request.build_opener(_RedirecionamentoRestrito)
 
 
-def _baixar(url: str, aceitar: str = "*/*") -> tuple[bytes, str]:
+#: Bloco de leitura do download; o prazo total é conferido entre um bloco e outro.
+BLOCO_DOWNLOAD = 64 * 1024
+
+
+def _prazo_novo() -> float:
+    """Instante (time.monotonic) em que a leitura de um documento deve desistir."""
+    return time.monotonic() + obter_config().sob_demanda_prazo_seg
+
+
+def _baixar(
+    url: str, aceitar: str = "*/*", prazo: Optional[float] = None
+) -> tuple[bytes, str]:
+    """
+    Baixa `url` respeitando dois limites: o tempo-limite de cada operação de
+    rede (LEIS_SOB_DEMANDA_TIMEOUT_SEG) e o prazo total do documento
+    (LEIS_SOB_DEMANDA_PRAZO_SEG). Só o primeiro não basta: um servidor que
+    manda poucos bytes de cada vez nunca o dispara.
+    """
     if not _host_permitido(url):
         raise FalhaSobDemanda(f"host não permitido: {url}")
     cfg = obter_config()
+    if prazo is None:
+        prazo = _prazo_novo()
+    restante = prazo - time.monotonic()
+    if restante <= 0:
+        raise FalhaSobDemanda(
+            f"prazo de {cfg.sob_demanda_prazo_seg:.0f}s esgotado antes de baixar {url}"
+        )
     limite = cfg.sob_demanda_max_mb * 1024 * 1024
     req = urllib.request.Request(
         url, headers={"User-Agent": USER_AGENT, "Accept": aceitar}
     )
     try:
-        with _abridor.open(req, timeout=cfg.sob_demanda_timeout_seg) as resp:
-            conteudo = resp.read(limite + 1)
+        with _abridor.open(
+            req, timeout=min(cfg.sob_demanda_timeout_seg, restante)
+        ) as resp:
+            partes: list[bytes] = []
+            total = 0
+            while total <= limite:
+                if time.monotonic() > prazo:
+                    raise FalhaSobDemanda(
+                        f"download excedeu o prazo de {cfg.sob_demanda_prazo_seg:.0f}s "
+                        f"({url}, {total // 1024} KB recebidos)"
+                    )
+                # read1 devolve o que já chegou; read(n) esperaria juntar n bytes
+                # e o prazo só seria conferido no fim do download.
+                bloco = resp.read1(BLOCO_DOWNLOAD)
+                if not bloco:
+                    break
+                partes.append(bloco)
+                total += len(bloco)
+            conteudo = b"".join(partes)
             tipo = (resp.headers.get("Content-Type") or "").lower()
     except FalhaSobDemanda:
         raise
@@ -114,7 +155,7 @@ def _baixar(url: str, aceitar: str = "*/*") -> tuple[bytes, str]:
     return conteudo, tipo
 
 
-def _urls_senado(id_materia: int) -> list[str]:
+def _urls_senado(id_materia: int, prazo: Optional[float] = None) -> list[str]:
     """URLs dos documentos de uma matéria, do texto principal para o acessório."""
 
     def prioridade(descricao: str) -> int:
@@ -136,6 +177,7 @@ def _urls_senado(id_materia: int) -> list[str]:
             "https://legis.senado.leg.br/dadosabertos/processo/documento"
             f"?codigoMateria={id_materia}",
             "application/json",
+            prazo,
         )
         for doc in json.loads(bruto):
             url = doc.get("urlDocumento")
@@ -148,6 +190,7 @@ def _urls_senado(id_materia: int) -> list[str]:
             bruto, _ = _baixar(
                 f"https://legis.senado.leg.br/dadosabertos/materia/textos/{id_materia}",
                 "application/xml",
+                prazo,
             )
             for texto in ElementTree.fromstring(bruto).iter("Texto"):
                 url = texto.findtext("UrlTexto")
@@ -196,10 +239,14 @@ def _extrair_texto(conteudo: bytes) -> str:
     )
 
 
-def _obter_texto(id_proposicao: int, casa: str, url: str) -> tuple[str, str]:
-    """(texto, URL efetivamente lida)."""
+def _obter_texto(
+    id_proposicao: int, casa: str, url: str, prazo: Optional[float] = None
+) -> tuple[str, str]:
+    """(texto, URL efetivamente lida). Todos os downloads dividem o mesmo `prazo`."""
+    if prazo is None:
+        prazo = _prazo_novo()
     if casa == "Senado":
-        urls = _urls_senado(id_proposicao)
+        urls = _urls_senado(id_proposicao, prazo)
         if not urls:
             raise FalhaSobDemanda("o Senado não informou documento para a matéria")
     else:
@@ -211,7 +258,7 @@ def _obter_texto(id_proposicao: int, casa: str, url: str) -> tuple[str, str]:
     # Até 3 candidatos: os seguintes cobrem link quebrado e PDF sem camada de texto.
     for candidato in urls[:3]:
         try:
-            conteudo, _ = _baixar(candidato)
+            conteudo, _ = _baixar(candidato, prazo=prazo)
             texto = _extrair_texto(conteudo)
         except FalhaSobDemanda as e:
             erros.append(str(e))
@@ -302,7 +349,8 @@ def _ler(id_proposicao: int) -> Documento:
     sigla, numero, ano, ementa, url, casa, data, autor = linha
 
     t0 = time.monotonic()
-    texto, url_lida = _obter_texto(id_proposicao, casa, url)
+    texto, url_lida = _obter_texto(id_proposicao, casa, url, _prazo_novo())
+    t_texto = time.monotonic()
     # Mesmos metadados do ETL, para o vetor ter a mesma forma dos trechos indexados.
     chunks = HierarchicalLegislativeChunker().chunk_document(
         texto,
@@ -319,9 +367,11 @@ def _ler(id_proposicao: int) -> Documento:
         raise FalhaSobDemanda("o documento não tem estrutura de texto segmentável")
     cortado = len(chunks) > MAX_TRECHOS_POR_DOCUMENTO
     chunks = chunks[:MAX_TRECHOS_POR_DOCUMENTO]
+    t_segmentos = time.monotonic()
     vetores = obter_buscador().gerar_embeddings_normalizados(
         [c["texto_enriquecido"] for c in chunks]
     )
+    t_vetores = time.monotonic()
     trechos = [
         {
             "id_chunk": c["id_chunk"],
@@ -339,10 +389,15 @@ def _ler(id_proposicao: int) -> Documento:
         for c in chunks
     ]
     logger.info(
-        "Inteiro teor sob demanda: proposição %s, %d trechos em %.1fs",
+        "Inteiro teor sob demanda: proposição %s, %d trechos em %.1fs "
+        "(download e extração %.1fs, segmentação %.1fs, vetorização %.1fs; %s)",
         id_proposicao,
         len(trechos),
         time.monotonic() - t0,
+        t_texto - t0,
+        t_segmentos - t_texto,
+        t_vetores - t_segmentos,
+        url_lida,
     )
     return Documento(
         id_proposicao=id_proposicao,

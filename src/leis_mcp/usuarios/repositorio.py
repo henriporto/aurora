@@ -7,7 +7,9 @@ Convenções:
 - datas em UTC, ISO 8601 (`2026-09-16T08:30:00+00:00`), comparáveis como texto;
 - `cota_diaria`: NULL usa a cota padrão (LEIS_COTA_PADRAO); -1 é ilimitada;
   0 bloqueia o uso sem bloquear a conta. Admins nunca têm cota;
-- argumentos das chamadas são guardados integralmente e sem prazo de expiração.
+- argumentos e mensagens de erro das chamadas são apagados depois de
+  LEIS_RETENCAO_ARGUMENTOS_DIAS (padrão 30); ferramenta, situação, duração e
+  data ficam para a cota e as estatísticas.
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ import json
 import sqlite3
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import datetime, time, timezone
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator, Optional
 from zoneinfo import ZoneInfo
@@ -305,6 +307,31 @@ class Repositorio:
                     chamada_id,
                 ),
             )
+
+    def apagar_argumentos_antigos(self, dias: int) -> int:
+        """Apaga argumentos e erros de chamadas com mais de `dias` dias. 0 desliga."""
+        if dias <= 0:
+            return 0
+        limite = (datetime.now(timezone.utc) - timedelta(days=dias)).isoformat(timespec="seconds")
+        with self._conexao() as conn:
+            cur = conn.execute(
+                "UPDATE chamadas SET argumentos = NULL, erro = NULL "
+                "WHERE criado_em < ? AND (argumentos IS NOT NULL OR erro IS NOT NULL)",
+                (limite,),
+            )
+            return cur.rowcount
+
+    def apagar_usuario(self, email: str) -> Optional[int]:
+        """Apaga o usuário e todas as chamadas dele. Devolve quantas chamadas, ou None se não existe."""
+        with self._conexao() as conn:
+            r = conn.execute(
+                "SELECT id FROM usuarios WHERE email = ?", (email.strip().lower(),)
+            ).fetchone()
+            if r is None:
+                return None
+            n = conn.execute("DELETE FROM chamadas WHERE usuario_id = ?", (r["id"],)).rowcount
+            conn.execute("DELETE FROM usuarios WHERE id = ?", (r["id"],))
+            return n
 
     def cancelar_chamada(self, chamada_id: int) -> None:
         """Apaga uma reserva que não chegou a executar (servidor ocupado)."""

@@ -342,5 +342,10 @@ class ControleDeAcesso(Middleware):
                 int(self.cfg.espera_maxima_seg * 1000),
             )
             raise ServidorOcupado() from None
+        except BaseException:
+            # Cancelamento (o cliente desistiu) ou outro erro durante a espera:
+            # sem isto, a vaga do usuário já obtida ficaria presa até reiniciar.
+            await pilha.aclose()
+            raise
         async with pilha:
             yield
